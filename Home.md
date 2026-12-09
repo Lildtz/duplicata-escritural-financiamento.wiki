@@ -7,3 +7,23 @@ Na `main`, a Signatária recebe e processa Escrituração Manual de forma duráv
 - **Negócio e produto.** Conheça os participantes, as duas jornadas de autorização e as etapas futuras do crédito. [Fluxo da duplicata](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Fluxo-da-duplicata)
 - **Recrutadores e gestores.** A plataforma demonstra idempotência, recuperação após falhas, autorização concorrente, testes de integração e entrega automatizada. [Estado e roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Estado-e-roadmap)
 - **Engenharia e arquitetura.** Consulte as fronteiras institucionais, contratos e evidências para executar e avaliar o simulador. [Arquitetura](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Arquitetura) · [Capacidades e contratos](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Capacidades-e-contratos) · [Execução local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md) · [Contribuição](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/CONTRIBUTING.md)
+
+## Contexto da plataforma
+
+<!-- Espelho Mermaid de docs/arquitetura.md#contexto-do-sistema; copiar o bloco canônico antes de publicar. -->
+
+```mermaid
+flowchart TB
+    accTitle: Contexto do financiamento de duplicatas escriturais
+    sacador["Sacador"] -->|"REST local · escrituração, aceite, recusa e Opt-out"| sig["Signatária simulada<br/>Escrituração, Registro e Agenda"]
+    fin["Financiador no fluxo RDE local"] -->|"REST local · informe de Opt-in, Opt-out<br/>e solicitação e consulta da Agenda"| sig
+    banco["Banco DUP<br/>Agente Financiador e análise própria"] -->|"REST legado local · autorização e consulta"| sig
+    banco -.->|"REST/HTTPS RDE futuro"| sig
+    agente["Planejado · agente de IA financiador"] -.->|"MCP de financiamento"| banco
+    agente -.->|"MCP"| mcp["Planejado · servidor de regulação"]
+    mcp -.->|"consulta pública"| fontes["Fontes regulatórias oficiais"]
+```
+
+[Contexto e demais visões](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#contexto-do-sistema)
+
+[Jornada de negócio no README](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#negócio-e-produto)

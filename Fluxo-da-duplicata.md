@@ -14,3 +14,26 @@ O **Sacador** emite a Duplicata. O **Sacado** é o devedor identificado nela. A 
 2. **Jornada legada.** O Banco DUP solicita autorização. O Sacador decide sobre a autorização ou a revoga. Cada página consultada exige Financiador beneficiário e autorização ativa e vigente. O Banco DUP pode avaliar a elegibilidade das Duplicatas consultadas. [Autorização e consulta](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md) · [Elegibilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md)
 3. **Jornada RDE local.** O Financiador informa o Opt-in, o Sacador aceita ou recusa a concessão e o Financiador solicita e consulta a Agenda. Opt-out pode ser solicitado por cada papel pelas suas operações. O cancelamento efetivado bloqueia novos acessos vinculados à concessão original. [Opt-in e Opt-out](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md) · [Agenda Online](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md)
 4. **Jornada futura de financiamento.** O consumo RDE pelo Banco DUP, a seleção de Carteira, a simulação e a contratação serão entregues conforme os casos de uso aprovados. [Roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
+
+## Mapa dos papéis e da Agenda
+
+<!-- Espelho Mermaid de docs/modelo-de-dominio-e-dados.md#mapa-conceitual; copiar o bloco canônico antes de publicar. -->
+
+```mermaid
+flowchart TB
+    accTitle: Papéis, Duplicata, Unidade, Opt-in, Agenda e Carteira
+    sacador["Sacador · cadastro local"] -->|"emite"| duplicata["Duplicata · fato escritural"]
+    sacado["Sacado · identidade na emissão"] -->|"devedor identificado em"| duplicata
+    sacador -->|"manifesta-se sobre"| optin["Opt-in RDE · autorização"]
+    financiador["Financiador · participante autenticado"] -->|"informa Opt-in e é beneficiário"| optin
+    financiador -->|"solicita e consulta"| agenda["Agenda Online · fotografia"]
+    optin -->|"concessão original"| agenda
+    duplicata -->|"pode compor itens da fotografia"| agenda
+    agenda -->|"expõe referência à"| carteira["Carteira · representação lógica"]
+    duplicata -.->|"chave por Sacador, Sacado e vencimento"| unidade["Unidade de Duplicatas · agrupamento"]
+    carteira -.->|"projeção nominal da 5.4.6.2 · só na feature local"| unidade
+```
+
+[Mapa conceitual e referências públicas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md#mapa-conceitual)
+
+[Jornada de negócio no README](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#negócio-e-produto) · [Concorrência entre leitura da Agenda e Opt-out](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#sequência-de-leitura-concorrente-com-opt-out)

@@ -9,3 +9,9 @@ A **governança documental** foi integrada à `main` no [PR #15](https://github.
 - **Limites:** ambiente simulado, IUD de unicidade local, históricos financeiros simulados e schemas oficiais restritos sem verificação. A consulta HTTP de Duplicatas livres segue planejada. [Limites contratuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md#lacunas-contratuais-remanescentes)
 
 A projeção estrutural de Carteira e Unidades está em desenvolvimento local, sem integração à `main`. A correção temporal da Escrituração é uma atividade independente e precede a 5.4.6.3. Enriquecimento financeiro, transporte HTTP e integração RDE do Banco DUP são próximos incrementos. O piloto Kafka e os papéis operacionais da Signatária seguem sua própria sequência. Seleção de Carteira, simulação, contratação, MCP e agentes permanecem planejados. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
+
+## Visões de arquitetura e decisões
+
+[Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
+
+A política temporal da Escrituração está aprovada e sua implementação segue pendente. A autoridade temporal distribuída continua em aberto. [ADR 0004](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0004-politica-temporal-da-escrituracao.md)

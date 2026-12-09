@@ -20,3 +20,31 @@
 | Exposição de crédito contratada | Análise interna do saldo devedor de principal em posições simuladas. [Exposição de crédito](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/exposicao-credito-contratada.md) |
 
 Os contratos da Signatária são consultáveis por OpenAPI e Swagger UI no perfil `local`. Os documentos públicos da B3 orientam o subconjunto simulado. Schemas oficiais restritos continuam sem verificação. [Execução local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md) · [Execução e testes](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#execução-e-testes) · [Lacunas contratuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md#lacunas-contratuais-remanescentes)
+
+## Processamento durável e persistência
+
+<!-- Espelho Mermaid de docs/processamento-assincrono-escrituracao.md#máquina-de-estados; copiar o bloco canônico antes de publicar. -->
+
+```mermaid
+stateDiagram-v2
+    accTitle: Estados duráveis da Escrituração da Signatária
+    direction TB
+    [*] --> PENDENTE: recebimento confirmado
+    PENDENTE --> EM_PROCESSAMENTO: reserva elegível
+    PENDENTE --> FALHA_TECNICA: orçamento já esgotado
+    EM_PROCESSAMENTO --> PENDENTE: retentativa com backoff
+    EM_PROCESSAMENTO --> CONCLUIDO: efeito e conclusão
+    EM_PROCESSAMENTO --> REJEITADO: rejeição de negócio
+    EM_PROCESSAMENTO --> FALHA_TECNICA: erro permanente ou orçamento esgotado
+    CONCLUIDO --> [*]
+    REJEITADO --> [*]
+    FALHA_TECNICA --> [*]
+```
+
+[Máquina de estados da Escrituração](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#máquina-de-estados)
+
+[Sequência atual da Escrituração](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#sequência-atual-da-escrituração) · [Sequência planejada com Kafka e Outbox](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#sequência-planejada-com-kafka) · [Sequência de leitura da Agenda concorrente com Opt-out](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#sequência-de-leitura-concorrente-com-opt-out)
+
+[ERD da Escrituração e autorização legada](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md#erd-da-escrituração-e-da-autorização-legada) · [ERD de Opt-in e Opt-out](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md#erd-de-opt-in-e-opt-out) · [ERD da Agenda Online](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md#erd-da-agenda-online)
+
+[Política temporal da Escrituração, ADR 0004](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0004-politica-temporal-da-escrituracao.md) · [Publicação durável e idempotência, ADR 0006](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0006-publicacao-duravel-e-idempotencia.md)

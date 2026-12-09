@@ -12,3 +12,77 @@ A evolução prevê adapter REST/HTTPS RDE para o Banco DUP e Kafka exclusivamen
 - [ADR 0002 — Intermediação e fronteiras de interoperabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0002-intermediacao-e-fronteiras-de-interoperabilidade.md)
 - [ADR 0003 — Consolidação dos papéis da Signatária simulada](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0003-consolidacao-papeis-signataria.md)
 - [Índice de ADRs](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
+
+## Arquitetura atual e alvo
+
+As visões separam os executáveis e a persistência em uso das evoluções planejadas ou condicionadas.
+
+<!-- Espelho Mermaid de docs/arquitetura.md#containers-atuais; copiar o bloco canônico antes de publicar. -->
+
+```mermaid
+flowchart TB
+    accTitle: Containers atuais do Banco DUP e da Signatária
+    subgraph banco["Banco DUP"]
+        dup["Financiamento API<br/>Spring Boot · JAR"]
+    end
+    subgraph signataria["Signatária simulada"]
+        sig["Signatária API<br/>Spring Boot · JAR<br/>HTTP e agendadores locais"]
+        pg[("PostgreSQL<br/>schema escrituradora · V1 a V9")]
+        sig -->|"JDBC"| pg
+    end
+    dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
+```
+
+[Containers atuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#containers-atuais)
+
+<!-- Espelho Mermaid de docs/arquitetura.md#containers-alvo; copiar o bloco canônico antes de publicar. -->
+
+```mermaid
+flowchart TB
+    accTitle: Containers alvo com mensageria isolada por instituição
+    subgraph banco["Banco DUP"]
+        ba["E · Banco DUP API"]
+        bw["C · Papel Worker"]
+        br["P · Adaptador RDE<br/>componente interno"]
+        bp[("C · PostgreSQL próprio")]
+        bk[("C · Kafka próprio")]
+        ba -->|"chamada interna"| br
+        bw -->|"chamada interna"| br
+        ba -.->|"JDBC futuro"| bp
+        bw -.->|"JDBC futuro"| bp
+        bw -.->|"publicação interna"| bk
+        bk -.->|"consumo Kafka"| bw
+    end
+    subgraph signataria["Signatária simulada"]
+        sa["E · Signatária API"]
+        sw["P · Papel Worker e relay"]
+        sp[("E · PostgreSQL próprio<br/>P · Outbox dentro da base")]
+        sk[("P · Kafka próprio")]
+        sa -->|"JDBC · comando e Outbox"| sp
+        sw -->|"JDBC · relay e execução"| sp
+        sw -->|"publicação Kafka"| sk
+        sk -->|"consumo Kafka"| sw
+    end
+    subgraph ia["Capacidades futuras"]
+        agente["P · Agente de IA financiador"]
+        mcp["P · MCP de financiamento"]
+        regulacao["P · Regulation MCP Server"]
+        agente -.->|"MCP"| mcp
+        agente -.->|"MCP"| regulacao
+    end
+    mcp -.->|"API do Banco DUP"| ba
+    regulacao -.->|"consulta a fontes oficiais"| fontes["Documentação pública"]
+    br -->|"REST/HTTPS RDE"| sa
+    classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
+    class ba,sa,sp existente
+    class br,sw,sk,agente,mcp,regulacao planejado
+    class bw,bp,bk condicionado
+```
+
+E — Existente; P — Planejado; C — Condicionado.
+
+[Containers alvo e legenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#containers-alvo)
+
+[Componentes do Banco DUP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#banco-dup) · [Componentes da Signatária](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#signatária) · [Implantação local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#implantação-local) · [Implantação futura](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#implantação-futura) · [Independência institucional e mensageria interna, ADR 0005](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0005-independencia-institucional-e-mensageria-interna.md) · [Papéis API e Worker, ADR 0007](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0007-topologia-operacional-api-worker.md)
