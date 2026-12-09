@@ -1,18 +1,9 @@
-# IA Dup Escritural
+# Plataforma de Duplicatas Escriturais
 
-Plataforma experimental para explorar a análise e o financiamento de
-duplicatas escriturais sob a perspectiva de um agente financiador. A
-Signatária simulada escritura duplicatas locais e controla a consulta
-autorizada. O Banco DUP aplica regras determinísticas de análise.
+Antecipar recebíveis exige saber quais Duplicatas Escriturais existem, obter autorização para consultá-las e avaliar as candidatas a financiamento. Esta plataforma experimental simula o problema sob a perspectiva do **Banco DUP**, integrado a uma **Signatária simulada**.
 
-- [Arquitetura](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Arquitetura) — papéis, fronteiras e decisões do projeto.
-- [Fluxo da duplicata](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Fluxo-da-duplicata) — da escrituração à consulta autorizada.
-- [Capacidades e contratos](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Capacidades-e-contratos) — análises do Banco DUP e capacidades da Signatária.
-- [Estado e roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Estado-e-roadmap) — marcos integrados e próximas evoluções.
+Na `main`, a Signatária recebe e processa Escrituração Manual de forma durável, atribui IUD simulado e oferece consulta autorizada legada, Opt-in, Opt-out e Agenda Online. O Banco DUP avalia a elegibilidade das Duplicatas consultadas pelo REST legado. As análises de concentração nominal, Histórico de Liquidações e exposição de crédito usam posições históricas simuladas.
 
-Os fundamentos da Signatária RDE estão integrados. A Agenda Online é a
-próxima capacidade prevista.
-
-Consulte o [README do repositório](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md) para executar a
-plataforma localmente. As regras, os contratos e as evidências de entrega
-estão nos documentos versionados.
+- **Negócio e produto.** Conheça os participantes, as duas jornadas de autorização e as etapas futuras do crédito. [Fluxo da duplicata](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Fluxo-da-duplicata)
+- **Recrutadores e gestores.** A plataforma demonstra idempotência, recuperação após falhas, autorização concorrente, testes de integração e entrega automatizada. [Estado e roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Estado-e-roadmap)
+- **Engenharia e arquitetura.** Consulte as fronteiras institucionais, contratos e evidências para executar e avaliar o simulador. [Arquitetura](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Arquitetura) · [Capacidades e contratos](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Capacidades-e-contratos) · [Execução local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md) · [Contribuição](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/CONTRIBUTING.md)

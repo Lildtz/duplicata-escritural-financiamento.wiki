@@ -1,40 +1,11 @@
 # Estado e roadmap
 
-O [roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md) é a referência para o estado
-das entregas, as evidências de validação e o planejamento.
+A **Agenda Online (5.4.5)** foi integrada à `main` no [PR #14](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/14), merge [`68b937e`](https://github.com/Lildtz/duplicata-escritural-financiamento/commit/68b937ede4d53db93b644bc2355a9bd3df7b79b6). A V9 mantém o processamento e a fotografia da Agenda. A V8 já atribuía IUD simulado, com os UUIDs legados preservados. [Guia da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md)
 
-- **Escrituração local e consulta autorizada.** A Signatária simulada
-  recebe e processa solicitações de Escrituração. O Banco DUP consulta
-  por HTTP conforme a autorização do sacador.
-- **CI, observabilidade e publicação de imagens.** O projeto tem build
-  automatizado, monitoramento local e publicação de imagens no GHCR. Consulte
-  o [guia de Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md).
-- **Análises internas do Banco DUP.** Elegibilidade e concentração nominal
-  foram integradas pelos [PR #5](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/5) e [PR #7](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/7),
-  respectivamente. O [PR #8](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/8) integrou o Histórico de
-  Liquidações em `e0f3704`. O
-  [CI pós-merge](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/46906139377) passou e o
-  [workflow de publicação](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/46906851680) enviou as
-  imagens do Banco DUP e da Signatária ao GHCR.
+A **governança documental** foi integrada à `main` no [PR #15](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/15), merge [`b438abe`](https://github.com/Lildtz/duplicata-escritural-financiamento/commit/b438abeb08778b03456625070bfca2529e2d45f9). Esse marco atualizou o README, o roadmap e o fluxo de revisão, e formalizou a Definition of Done documental. [Critérios de conclusão](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#critérios-de-conclusão)
 
-## Fundamentos da Signatária RDE
+- **Marco da Agenda (PR #14).** CI pós-merge com 1.054 testes Java e seis casos PromQL aprovados, e duas imagens publicadas no GHCR. [CI da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/48310824235) · [GHCR da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/48311586864)
+- **Marco documental (PR #15).** CI pós-merge com 1.054 testes Java, zero falhas, erros ou ignorados e seis casos PromQL aprovados. As duas imagens foram publicadas no GHCR com a tag `sha-b438abeb08778b03456625070bfca2529e2d45f9`. O deployment remoto permanece postergado. [CI pós-merge](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/48345582543) · [Publicação no GHCR](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/48346424327) · [Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md)
+- **Limites:** ambiente simulado, IUD de unicidade local, históricos financeiros simulados e schemas oficiais restritos sem verificação. A consulta HTTP de Duplicatas livres segue planejada. [Limites contratuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md#lacunas-contratuais-remanescentes)
 
-As entregas 5.4.1 a 5.4.4 estão concluídas. O
-[PR #12](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/12)
-é o marco funcional e o
-[PR #13](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/13)
-encerrou a documentação na `main`. A baseline tem 950 testes Java aprovados
-(497 do Banco DUP e 453 da Signatária), zero falhas, erros ou ignorados e
-seis casos PromQL aprovados.
-[CI pós-merge](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/48118473852) · [Publicação no GHCR](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/48119138933) · [Capacidades e contratos](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Capacidades-e-contratos)
-
-## Próximos incrementos
-
-| Frente | Situação |
-| --- | --- |
-| 5.4.5 e 5.4.6 — Agenda Online, Carteiras, Unidades e disponibilidade | Próximos incrementos. Agenda Online e Carteiras ainda aguardam implementação. A especificação 5.4.5.1 foi feita somente em leitura e aguarda revisão arquitetural e autorização de implementação. |
-| 5.4.7 e 5.4.8 — Adapter RDE do Banco DUP e integração vertical | Planejados após as capacidades da Signatária. |
-| Seleção de carteira e simulação financeira | Planejadas. |
-| MCP Server e agente de financiamento com Spring AI | Planejados. |
-
-[Entrega 5.4 no roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#entrega-54--fundamentos-da-signatária-rde-e-consulta-de-duplicatas)
+A projeção estrutural de Carteira e Unidades está em desenvolvimento local, sem integração à `main`. A correção temporal da Escrituração é uma atividade independente e precede a 5.4.6.3. Enriquecimento financeiro, transporte HTTP e integração RDE do Banco DUP são próximos incrementos. O piloto Kafka e os papéis operacionais da Signatária seguem sua própria sequência. Seleção de Carteira, simulação, contratação, MCP e agentes permanecem planejados. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)

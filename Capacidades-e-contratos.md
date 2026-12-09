@@ -1,41 +1,22 @@
 # Capacidades e contratos
 
+## Signatária simulada
+
+| Capacidade integrada | Contrato ou guia |
+| --- | --- |
+| Escrituração Manual e IUD simulado | Recebimento idempotente, processamento durável e IUD local atribuído na efetivação. [Escrituração Manual](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/escrituracao-manual.md) · [Processamento assíncrono](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md) |
+| Autorização e consulta legadas | Papéis de Sacador e Financiador, autorização vigente e consulta paginada. [Contrato legado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md) |
+| Opt-in e Opt-out RDE | Sete operações HTTP locais que cobrem o ciclo da concessão e o acompanhamento dos comandos. [Opt-in RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md) |
+| Agenda Online | Quatro operações locais para solicitar, acompanhar, listar e consultar o detalhe. A leitura e a materialização dependem da concessão original. [Agenda Online](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md) |
+| Disponibilidade | Avaliação registral interna e simulada, com origem, validade e tratamento de evidência insuficiente. A consulta HTTP de Duplicatas livres permanece planejada. [Fundamentos da Signatária](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#entrega-54--fundamentos-da-signatária-rde-e-consulta-de-duplicatas) |
+
 ## Banco DUP
 
-Estas capacidades do Banco DUP estão integradas à `main` e são usadas
-internamente no ambiente simulado. As regras e os limites de cada análise
-estão nos documentos versionados.
+| Capacidade integrada | Uso e limite |
+| --- | --- |
+| Elegibilidade | Avaliação experimental de valor nominal e vencimento sobre uma página consultada. [Elegibilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md) |
+| Concentração nominal por Sacado | Distribuição do valor nominal de candidatas em posições históricas de Agendas simuladas. [Concentração](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/concentracao-nominal-por-sacado.md) |
+| Histórico de Liquidações | Reconstrução de liquidações e estornos e cálculo de indicadores com cobertura validada. [Histórico de Liquidações](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/historico-liquidacoes.md) |
+| Exposição de crédito contratada | Análise interna do saldo devedor de principal em posições simuladas. [Exposição de crédito](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/exposicao-credito-contratada.md) |
 
-| Capacidade | Uso | Documento técnico |
-| --- | --- | --- |
-| Elegibilidade | Avalia duplicatas consultadas a partir do valor nominal e do vencimento. | [Elegibilidade de duplicatas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md) |
-| Concentração nominal por sacado | Mostra como o valor nominal das duplicatas candidatas se distribui entre sacados numa posição histórica de agendas simulada. | [Concentração nominal por sacado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/concentracao-nominal-por-sacado.md) |
-| Histórico de Liquidações | Reconstrói liquidações e estornos, valida a completude do histórico simulado e calcula amortização até o vencimento por sacador e quitação pontual sustentada por sacado. | [Histórico de Liquidações](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/historico-liquidacoes.md) |
-
-O [contrato de autorização e consulta](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md)
-descreve os papéis, o escopo autorizado e a paginação da integração HTTP
-com a Signatária simulada.
-
-A integração do histórico com uma fonte real depende de autoridade da
-origem, autorização e cobertura demonstrável. Seleção de carteira,
-simulação financeira e formalização de crédito são evoluções previstas.
-Veja [Estado e roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Estado-e-roadmap).
-
-## Fundamentos da Signatária RDE
-
-- A **disponibilidade** é avaliada internamente a partir de evidências.
-  O contrato HTTP completo de consulta de duplicatas livres permanece planejado.
-- As **diretrizes de aderência** priorizam os contratos públicos da B3 e
-  distinguem evidência oficial, interpretação e hipótese local.
-  [Instruções de engenharia](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/AGENTS.md#aderência-aos-contratos-externos)
-- **Opt-in e Opt-out RDE** têm sete endpoints HTTP locais e processamento
-  assíncrono durável. A autorização depende da identidade dos participantes,
-  da abrangência e da vigência. [Opt-in RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md)
-- O **IUD simulado** tem 20 caracteres e é atribuído pelo PostgreSQL na
-  efetivação da Escrituração. As migrations V4 a V8 evoluem a persistência.
-  A entrega preserva os UUIDs e os contratos HTTP legados. [Escrituração e IUD](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/escrituracao-manual.md#identificador-único-da-duplicata--entrega-5442)
-
-A Signatária é simulada, sem integração real ou homologação com a B3 ou a
-Núclea. Os schemas oficiais restritos seguem sem verificação. O algoritmo de
-geração do IUD é local, sem garantia de interoperabilidade.
-[Lacunas contratuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md#lacunas-contratuais-remanescentes)
+Os contratos da Signatária são consultáveis por OpenAPI e Swagger UI no perfil `local`. Os documentos públicos da B3 orientam o subconjunto simulado. Schemas oficiais restritos continuam sem verificação. [Execução local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md) · [Execução e testes](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#execução-e-testes) · [Lacunas contratuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md#lacunas-contratuais-remanescentes)

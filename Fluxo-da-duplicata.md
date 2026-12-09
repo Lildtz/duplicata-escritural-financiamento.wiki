@@ -1,25 +1,16 @@
 # Fluxo da duplicata
 
-O projeto usa **recebível** para o conceito mais amplo e **duplicata
-escritural** para o objeto registrado na Escrituração local, consultado e
-avaliado pelo Banco DUP. A **operação de crédito** é o financiamento
-formalizado e pertence à evolução planejada.
+O **Sacador** emite a Duplicata. O **Sacado** é o devedor identificado nela. A **Signatária simulada** escritura as Duplicatas locais e controla o acesso pelos contratos do projeto. O **Financiador** solicita acesso e toma decisões de crédito em seu próprio contexto. O Banco DUP representa esse papel no fluxo legado.
 
-1. O sacador envia uma solicitação de Escrituração Manual à Signatária
-   simulada. A Signatária registra o recebimento para processamento assíncrono.
-2. O processamento cria a duplicata local quando as condições de
-   Escrituração são atendidas.
-3. O Banco DUP solicita autorização de consulta, e o sacador decide sobre
-   a solicitação no fluxo simulado.
-4. O Banco DUP consulta as duplicatas por página. A Signatária revalida a
-   autorização ativa e vigente e o escopo permitido para o financiador.
-5. O Banco DUP pode avaliar as duplicatas consultadas pela regra de
-   elegibilidade. As análises históricas usam posições simuladas conforme
-   os contratos de cada capacidade.
+| Conceito | Uso no projeto |
+| --- | --- |
+| Recebível e Duplicata | Recebível é o conceito amplo. Duplicata é o ativo escritural consultado e avaliado no simulador. |
+| Opt-in e Opt-out | Concessão de acesso RDE com abrangência e vigência, e cancelamento dessa concessão. |
+| Agenda Online | Fotografia produzida pela Signatária para a concessão original e o estabelecimento autorizado. |
+| Carteira | Agrupa Duplicatas da Agenda. O detalhe da Agenda integrada expõe a referência lógica à Carteira. As consultas financeiras de Carteira e Unidades seguem em evolução. |
+| Unidade de Duplicatas | É identificada pelo CNPJ completo do Sacador, pelo CNPJ completo do Sacado e pelo vencimento. A projeção estrutural, ainda na feature local, contabiliza apenas as Unidades representadas por Duplicatas materializadas na fotografia da Agenda. Unidades sem Duplicatas emitidas ficam fora desse recorte. [Modelo da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#fronteiras-e-identidades) |
 
-## Documentos do fluxo
-
-- [Escrituração Manual](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/escrituracao-manual.md).
-- [Processamento assíncrono de Escrituração](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md).
-- [Autorização, consulta e integração HTTP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md).
-- [Capacidades e contratos](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Capacidades-e-contratos).
+1. **Escrituração.** O Sacador envia sua solicitação. A Signatária grava um recibo durável, processa a solicitação e atribui IUD simulado à Duplicata efetivada. [Escrituração Manual](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/escrituracao-manual.md)
+2. **Jornada legada.** O Banco DUP solicita autorização. O Sacador decide sobre a autorização ou a revoga. Cada página consultada exige Financiador beneficiário e autorização ativa e vigente. O Banco DUP pode avaliar a elegibilidade das Duplicatas consultadas. [Autorização e consulta](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md) · [Elegibilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md)
+3. **Jornada RDE local.** O Financiador informa o Opt-in, o Sacador aceita ou recusa a concessão e o Financiador solicita e consulta a Agenda. Opt-out pode ser solicitado por cada papel pelas suas operações. O cancelamento efetivado bloqueia novos acessos vinculados à concessão original. [Opt-in e Opt-out](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md) · [Agenda Online](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md)
+4. **Jornada futura de financiamento.** O consumo RDE pelo Banco DUP, a seleção de Carteira, a simulação e a contratação serão entregues conforme os casos de uso aprovados. [Roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
