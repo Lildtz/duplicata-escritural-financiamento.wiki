@@ -7,8 +7,8 @@ O **Sacador** emite a Duplicata. O **Sacado** é o devedor identificado nela. A 
 | Recebível e Duplicata | Recebível é o conceito amplo. Duplicata é o ativo escritural consultado e avaliado no simulador. |
 | Opt-in e Opt-out | Concessão de acesso RDE com abrangência e vigência, e cancelamento dessa concessão. |
 | Agenda Online | Fotografia produzida pela Signatária para a concessão original e o estabelecimento autorizado. |
-| Carteira | Agrupa Duplicatas da Agenda. O detalhe da Agenda integrada expõe a referência lógica à Carteira. As consultas financeiras de Carteira e Unidades seguem em evolução. |
-| Unidade de Duplicatas | É identificada pelo CNPJ completo do Sacador, pelo CNPJ completo do Sacado e pelo vencimento. A projeção estrutural, ainda na feature local, contabiliza apenas as Unidades representadas por Duplicatas materializadas na fotografia da Agenda. Unidades sem Duplicatas emitidas ficam fora desse recorte. [Modelo da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#fronteiras-e-identidades) |
+| Carteira | Agrupa as Duplicatas materializadas na fotografia da Agenda. A consulta da Carteira apresenta os totais nominais e as medidas financeiras por estado de evidência. A busca por IUD preserva os totais da Unidade representada. |
+| Unidade de Duplicatas | É identificada pelo CNPJ completo do Sacador, pelo CNPJ completo do Sacado e pelo vencimento. A projeção de Carteira contabiliza apenas as Unidades representadas por Duplicatas materializadas na fotografia da Agenda. Unidades sem Duplicatas emitidas ficam fora desse recorte. [Modelo da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#fronteiras-e-identidades) |
 
 1. **Escrituração.** O Sacador envia sua solicitação. A Signatária grava um recibo durável, processa a solicitação e atribui IUD simulado à Duplicata efetivada. [Escrituração Manual](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/escrituracao-manual.md)
 2. **Jornada legada.** O Banco DUP solicita autorização. O Sacador decide sobre a autorização ou a revoga. Cada página consultada exige Financiador beneficiário e autorização ativa e vigente. O Banco DUP pode avaliar a elegibilidade das Duplicatas consultadas. [Autorização e consulta](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md) · [Elegibilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md)
@@ -31,8 +31,12 @@ flowchart TB
     duplicata -->|"pode compor itens da fotografia"| agenda
     agenda -->|"expõe referência à"| carteira["Carteira · representação lógica"]
     duplicata -.->|"chave por Sacador, Sacado e vencimento"| unidade["Unidade de Duplicatas · agrupamento"]
-    carteira -.->|"projeção nominal da 5.4.6.2 · só na feature local"| unidade
+    carteira -.->|"projeções nominal e financeira"| unidade
+    agenda -->|"captura por item · 5.4.6.3"| evidencias["Evidência financeira simulada"]
+    evidencias -.->|"fundamenta os totais comprovados"| carteira
 ```
+
+Na Agenda Online, o Financiador consulta a Carteira pela concessão original. O IUD identifica uma Duplicata e permite consultar os totais da sua Unidade representada. A fotografia cobre as Unidades com membros materializados. [Consultas de Carteira](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#consultas-de-carteira)
 
 [Mapa conceitual e referências públicas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md#mapa-conceitual)
 
