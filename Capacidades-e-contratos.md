@@ -18,7 +18,7 @@ A 5.4.6.2 agrupa a fotografia por Unidade representada e soma o valor nominal. A
 
 | Capacidade do Banco DUP | Uso e limite |
 | --- | --- |
-| Adapter RDE local | Operações individuais do Financiador sobre Opt-in, Opt-out, Agenda Online e Carteira. Um HTTP 4xx fora do contrato deixa o resultado do comando indeterminado. Fotografias legadas aceitam apenas medidas desconhecidas. A 5.4.8 compõe a jornada. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) |
+| Adapter RDE local | Operações individuais do Financiador sobre Opt-in, Opt-out, Agenda Online e Carteira. Um HTTP 4xx fora do contrato deixa o resultado do comando indeterminado. Fotografias legadas aceitam apenas medidas desconhecidas. A 5.4.8 compõe a jornada interna com submissão separada da retomada por leitura. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) |
 | Elegibilidade | Avaliação experimental de valor nominal e vencimento sobre uma página consultada. [Elegibilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md) |
 | Concentração nominal por Sacado | Distribuição do valor nominal de candidatas em posições históricas de Agendas simuladas. [Concentração](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/concentracao-nominal-por-sacado.md) |
 | Histórico de Liquidações | Reconstrução de liquidações e estornos e cálculo de indicadores com cobertura validada. [Histórico de Liquidações](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/historico-liquidacoes.md) |
