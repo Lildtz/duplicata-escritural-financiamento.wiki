@@ -67,8 +67,8 @@ flowchart TB
         sw["P · Papel Worker e relay"]
         sp[("E · PostgreSQL próprio<br/>Outbox dentro da base")]
         sk[("E · Kafka próprio<br/>piloto local")]
-        sa -->|"JDBC · comando e Outbox"| sp
-        sw -->|"JDBC · relay e execução"| sp
+        sa -->|"SQL nativo via JPA · comando<br/>JDBC · Outbox"| sp
+        sw -->|"JDBC · relay<br/>JPA · processamento da Escrituração"| sp
         sw -->|"publicação Kafka"| sk
         sk -->|"consumo Kafka"| sw
     end
