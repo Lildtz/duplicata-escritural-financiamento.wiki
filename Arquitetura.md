@@ -8,7 +8,7 @@ A Signatária expõe o resumo da Carteira e a busca de Duplicata por IUD no perf
 
 O diagrama do README mostra os papéis do Sacador e do Financiador nas jornadas legada e RDE. O guia de observabilidade reúne logs, métricas, tracing e diagnóstico local. [Diagrama das jornadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#negócio-e-produto) · [Observabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/observabilidade.md)
 
-O Banco DUP também dispõe da porta interna `GatewayRde` para operar com o subconjunto local. A 5.4.8 acrescenta um serviço interno para correlacionar recibos e compor a fotografia por leituras limitadas. [Jornada RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md#jornada-do-financiador) Kafka fica restrito à instituição que o operar. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. A Signatária planeja testar o piloto de Escrituração com Kafka e Outbox e, depois, separar operacionalmente API e Worker no mesmo artefato. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
+O Banco DUP também dispõe da porta interna `GatewayRde` para operar com o subconjunto local. A 5.4.8 acrescenta um serviço interno para correlacionar recibos e compor a fotografia por leituras limitadas. [Jornada RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md#jornada-do-financiador) Kafka fica restrito à instituição que o operar. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. O piloto local de Escrituração usa Kafka e Outbox em uma única JVM da Signatária. A separação operacional de API e Worker permanece planejada. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
 
 - [ADR 0001 — Base de Controle e Escrituração assíncrona](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0001-base-controle-e-escrituracao-assincrona.md)
 - [ADR 0002 — Intermediação e fronteiras de interoperabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0002-intermediacao-e-fronteiras-de-interoperabilidade.md)
@@ -30,9 +30,11 @@ flowchart TB
         dup["Financiamento API<br/>Spring Boot · JAR"]
     end
     subgraph signataria["Signatária simulada"]
-        sig["Signatária API<br/>Spring Boot · JAR<br/>HTTP e agendadores locais"]
-        pg[("PostgreSQL<br/>schema escrituradora · V1 a V10")]
+        sig["Signatária API<br/>Spring Boot · JAR<br/>HTTP e agendadores locais<br/>piloto limitado a uma JVM"]
+        pg[("PostgreSQL<br/>schema escrituradora · V1 a V11")]
         sig -->|"JDBC"| pg
+        piloto[("Kafka interno<br/>piloto local optativo")]
+        sig -.->|"disparos de Escrituração"| piloto
     end
     dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
     dup -->|"HTTP RDE local<br/>GatewayRdeHttp"| sig
@@ -61,8 +63,8 @@ flowchart TB
     subgraph signataria["Signatária simulada"]
         sa["E · Signatária API"]
         sw["P · Papel Worker e relay"]
-        sp[("E · PostgreSQL próprio<br/>P · Outbox dentro da base")]
-        sk[("P · Kafka próprio")]
+        sp[("E · PostgreSQL próprio<br/>Outbox dentro da base")]
+        sk[("E · Kafka próprio<br/>piloto local")]
         sa -->|"JDBC · comando e Outbox"| sp
         sw -->|"JDBC · relay e execução"| sp
         sw -->|"publicação Kafka"| sk
@@ -81,8 +83,8 @@ flowchart TB
     classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
-    class ba,br,sa,sp existente
-    class sw,sk,agente,mcp,regulacao planejado
+    class ba,br,sa,sp,sk existente
+    class sw,agente,mcp,regulacao planejado
     class bw,bp,bk condicionado
 ```
 

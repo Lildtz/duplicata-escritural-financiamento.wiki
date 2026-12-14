@@ -22,6 +22,10 @@ A **5.4.8 — Integração vertical RDE** foi integrada à `main` pelo [PR #22](
 
 A validação local reuniu 70 casos focados, incluindo a jornada RDE e a regressão vertical do legado com PostgreSQL real. O mantenedor confirmou que o CI pós-merge e a publicação das imagens do Banco DUP e da Signatária no GHCR foram concluídos com sucesso para esse merge. [Evidências locais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#integração-vertical-rde--548) · [Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md)
 
+O **piloto Kafka da Escrituração** foi integrado à `main` pelo PR #24 no merge `9e1993c`. O disparo interno com Transactional Outbox é optativo no perfil local e opera em uma única JVM da Signatária. A validação local com PostgreSQL e Kafka reais comprovou o fluxo pelo relay e pelo consumidor sem varredura e confirmou que uma falha no PostgreSQL manteve o offset pendente sem envio à DLT. A separação operacional dos papéis permanece planejada. [PR #24](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/24) · [Merge](https://github.com/Lildtz/duplicata-escritural-financiamento/commit/9e1993cb44facaacabd48e4032906aa962f2e186) · [Evidências locais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#eventos-e-consistência-distribuída)
+
+O mantenedor confirmou que o CI pós-merge e a publicação das imagens no GHCR foram concluídos com sucesso para esse merge.
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)

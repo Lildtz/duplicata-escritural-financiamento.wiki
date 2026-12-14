@@ -28,6 +28,8 @@ Os contratos da Signatária são consultáveis por OpenAPI e Swagger UI no perfi
 
 ## Processamento durável e persistência
 
+O piloto local da Escrituração opera em uma única JVM da Signatária e registra comando e Outbox na mesma transação. O consumidor Kafka e a varredura PostgreSQL usam a mesma máquina de estados. Ao reativar o piloto, o relay retoma a Outbox pendente. Admissões feitas com o piloto desativado seguem pela varredura PostgreSQL, sem publicação retroativa. [Piloto Kafka](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#piloto-com-kafka) · [Ativação e desativação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#piloto-kafka-da-escrituração)
+
 <!-- Espelho Mermaid de docs/processamento-assincrono-escrituracao.md#máquina-de-estados; copiar o bloco canônico antes de publicar. -->
 
 ```mermaid
