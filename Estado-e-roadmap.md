@@ -26,6 +26,8 @@ O **piloto Kafka da Escrituração** foi integrado à `main` pelo PR #24 no merg
 
 O mantenedor confirmou que o CI pós-merge e a publicação das imagens no GHCR foram concluídos com sucesso para esse merge.
 
+A **evolução da persistência do Opt-in** foi aprovada em Code Review em três incrementos. A validação local com PostgreSQL real cobriu vigência civil, isolamento de recibos, paginação, versionamento, rollback, reconstituição histórica e concorrência entre Agenda e Opt-out. [Evidências no roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#evolução-da-persistência-do-opt-in)
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
