@@ -8,7 +8,7 @@ A Signatária expõe o resumo da Carteira e a busca de Duplicata por IUD no perf
 
 O diagrama do README mostra os papéis do Sacador e do Financiador nas jornadas legada e RDE. O guia de observabilidade reúne logs, métricas, tracing e diagnóstico local. [Diagrama das jornadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#negócio-e-produto) · [Observabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/observabilidade.md)
 
-A evolução prevê adapter REST/HTTPS RDE para o Banco DUP e Kafka exclusivamente interno a cada instituição. Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. A Signatária planeja testar o piloto de Escrituração com Kafka e Outbox e, depois, separar operacionalmente API e Worker no mesmo artefato. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
+O Banco DUP também dispõe da porta interna `GatewayRde` para operar com o subconjunto local. A jornada integrada está planejada para a 5.4.8. Kafka fica restrito à instituição que o operar. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. A Signatária planeja testar o piloto de Escrituração com Kafka e Outbox e, depois, separar operacionalmente API e Worker no mesmo artefato. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
 
 - [ADR 0001 — Base de Controle e Escrituração assíncrona](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0001-base-controle-e-escrituracao-assincrona.md)
 - [ADR 0002 — Intermediação e fronteiras de interoperabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0002-intermediacao-e-fronteiras-de-interoperabilidade.md)
@@ -35,6 +35,7 @@ flowchart TB
         sig -->|"JDBC"| pg
     end
     dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
+    dup -->|"HTTP RDE local<br/>GatewayRdeHttp"| sig
 ```
 
 [Containers atuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#containers-atuais)
@@ -47,7 +48,7 @@ flowchart TB
     subgraph banco["Banco DUP"]
         ba["E · Banco DUP API"]
         bw["C · Papel Worker"]
-        br["P · Adaptador RDE<br/>componente interno"]
+        br["E · Adapter RDE<br/>componente interno"]
         bp[("C · PostgreSQL próprio")]
         bk[("C · Kafka próprio")]
         ba -->|"chamada interna"| br
@@ -80,8 +81,8 @@ flowchart TB
     classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
-    class ba,sa,sp existente
-    class br,sw,sk,agente,mcp,regulacao planejado
+    class ba,br,sa,sp existente
+    class sw,sk,agente,mcp,regulacao planejado
     class bw,bp,bk condicionado
 ```
 

@@ -2,7 +2,7 @@
 
 Antecipar recebíveis exige saber quais Duplicatas Escriturais existem, obter autorização para consultá-las e avaliar as candidatas a financiamento. Esta plataforma experimental simula o problema sob a perspectiva do **Banco DUP**, integrado a uma **Signatária simulada**.
 
-Na `main`, a Signatária recebe e processa Escrituração Manual de forma durável, atribui IUD simulado e oferece consulta autorizada legada, Opt-in, Opt-out e Agenda Online. O Banco DUP avalia a elegibilidade das Duplicatas consultadas pelo REST legado. As análises de concentração nominal, Histórico de Liquidações e exposição de crédito usam posições históricas simuladas.
+Na `main`, a Signatária recebe e processa Escrituração Manual de forma durável, atribui IUD simulado e oferece consulta autorizada legada, Opt-in, Opt-out e Agenda Online. O Banco DUP avalia a elegibilidade das Duplicatas consultadas pelo REST legado. A 5.4.7 acrescenta o adapter para operações individuais do RDE local. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) As análises de concentração nominal, Histórico de Liquidações e exposição de crédito usam posições históricas simuladas.
 
 - **Negócio e produto.** Conheça os participantes, as duas jornadas de autorização e as etapas futuras do crédito. [Fluxo da duplicata](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Fluxo-da-duplicata)
 - **Recrutadores e gestores.** A plataforma demonstra idempotência, recuperação após falhas, autorização concorrente, testes de integração e entrega automatizada. [Estado e roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Estado-e-roadmap)
@@ -18,7 +18,7 @@ flowchart TB
     sacador["Sacador"] -->|"REST local · escrituração, aceite, recusa e Opt-out"| sig["Signatária simulada<br/>Escrituração, Registro e Agenda"]
     fin["Financiador no fluxo RDE local"] -->|"REST local · informe de Opt-in, Opt-out<br/>e solicitação e consulta da Agenda"| sig
     banco["Banco DUP<br/>Agente Financiador e análise própria"] -->|"REST legado local · autorização e consulta"| sig
-    banco -.->|"REST/HTTPS RDE futuro"| sig
+    banco -->|"REST RDE local · operações individuais"| sig
     agente["Planejado · agente de IA financiador"] -.->|"MCP de financiamento"| banco
     agente -.->|"MCP"| mcp["Planejado · servidor de regulação"]
     mcp -.->|"consulta pública"| fontes["Fontes regulatórias oficiais"]
