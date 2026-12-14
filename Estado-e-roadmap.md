@@ -16,6 +16,8 @@ A **5.4.7 — Adapter RDE do Banco DUP** foi integrada à `main` pelo [PR #20](h
 
 O mantenedor aprovou a revisão arquitetural e o Code Review e confirmou o check obrigatório **Build e testes** da revisão candidata. Após os ajustes de revisão, passaram 73 casos focados no Banco DUP, incluindo os testes do adapter legado. [CI do PR](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/49299435756/job/151687504802) · [Evidências locais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#adapter-rde-do-banco-dup--547)
 
+O mantenedor confirmou o sucesso do CI pós-merge e a publicação das imagens do Banco DUP e da Signatária no GHCR para o merge `699467b`. A publicação usa a tag `sha-699467bc3ec646be40e84dd64dd4a5ebea5c8e6e`. O deployment remoto permanece postergado. [CI pós-merge](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/49300637054) · [Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md)
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
