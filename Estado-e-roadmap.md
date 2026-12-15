@@ -30,6 +30,8 @@ A **evolução da persistência do Opt-in** foi aprovada em Code Review em três
 
 A **admissão da Escrituração** usa SQL nativo via Spring Data JPA. A contagem de linhas identifica o comando novo que pode registrar a Outbox na mesma transação. O recibo continua vindo da leitura do processamento persistido. [Evidências locais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#persistência-da-admissão-da-escrituração)
 
+A **consulta da Escrituração para a Agenda** mantém `JdbcClient`, conforme Architecture Review aprovada. A projeção atual lê somente os campos necessários do JSONB. [Decisão no roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#persistência-da-consulta-da-escrituração-para-a-agenda)
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
