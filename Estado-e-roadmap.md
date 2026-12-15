@@ -32,6 +32,8 @@ A **admissão da Escrituração** usa SQL nativo via Spring Data JPA. A contagem
 
 A **consulta da Escrituração para a Agenda** mantém `JdbcClient`, conforme Architecture Review aprovada. A projeção atual lê somente os campos necessários do JSONB. [Decisão no roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#persistência-da-consulta-da-escrituração-para-a-agenda)
 
+A **revisão de persistência da Signatária** foi encerrada em Architecture Review, com JDBC mantido no processamento de Opt-in e Agenda. O roadmap reúne o desfecho e as decisões já integradas. [Encerramento da revisão](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#encerramento-da-revisão-de-persistência-da-signatária)
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
