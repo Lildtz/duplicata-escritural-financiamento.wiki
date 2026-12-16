@@ -16,18 +16,24 @@ O diagrama do README mostra os papéis do Sacador e do Financiador nas jornadas 
 
 O Banco DUP também dispõe da porta interna `GatewayRde` para operar com o subconjunto local. A 5.4.8 acrescenta um serviço interno para correlacionar recibos e compor a fotografia por leituras limitadas. [Jornada RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md#jornada-do-financiador) Kafka fica restrito à instituição que o operar. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. O piloto local de Escrituração usa Kafka e Outbox em uma única JVM da Signatária. A separação operacional de API e Worker permanece planejada. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
 
+A Signatária usa `clock_timestamp()` do próprio PostgreSQL para reservas, retentativas, vigência e autorização na Escrituração, Outbox, Opt-in, Opt-out, Agenda e autorização legada. O corte de Escrituração e Outbox é conjunto. O relógio civil do primário opera sem garantia de monotonicidade. Ajustes de hora e trocas de primário podem adiantar ou fazer regredir o tempo. O fencing protege contra tentativas substituídas. Após uma troca, confira a sincronização e o marco temporal antes da retomada. Diante de regressão ou desvio relevante, suspenda as decisões afetadas e reconcilie os efeitos. [ADR 0010](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0010-autoridade-temporal-distribuida-da-signataria.md) · [PR #32](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/32) · [Corte e rollback](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#corte-e-rollback-da-autoridade-temporal) · [Sincronização e regressão do primário](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#sincronização-e-regressão-do-relógio-do-primário)
+
+O ADR 0011 está implementado. A CI de push na `main` arquiva os bootJARs após o check **Build e testes**. O workflow de publicação confere a execução, a tentativa, o SHA e os hashes antes de empacotar cada JAR verificado com o Dockerfile da aplicação. O Docker local continua compilando a partir do código-fonte. [ADR 0011](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0011-reaproveitamento-dos-bootjars-da-ci-na-publicacao-ghcr.md) · [Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md)
+
 - [ADR 0001 — Base de Controle e Escrituração assíncrona](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0001-base-controle-e-escrituracao-assincrona.md)
 - [ADR 0002 — Intermediação e fronteiras de interoperabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0002-intermediacao-e-fronteiras-de-interoperabilidade.md)
 - [ADR 0003 — Consolidação dos papéis da Signatária simulada](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0003-consolidacao-papeis-signataria.md)
 - [ADR 0008 — Imutabilidade da fotografia financeira da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0008-imutabilidade-da-fotografia-financeira-da-agenda.md)
 - [ADR 0009 — Contrato RDE local e limites de interoperabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0009-contrato-rde-local-e-limites-de-interoperabilidade.md)
+- [ADR 0010 — Autoridade temporal distribuída da Signatária](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0010-autoridade-temporal-distribuida-da-signataria.md)
+- [ADR 0011 — Reaproveitamento dos bootJARs da CI na publicação GHCR](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0011-reaproveitamento-dos-bootjars-da-ci-na-publicacao-ghcr.md)
 - [Índice de ADRs](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
 
 ## Arquitetura atual e alvo
 
 As visões separam os executáveis e a persistência em uso das evoluções planejadas ou condicionadas.
 
-<!-- Espelho Mermaid de docs/arquitetura.md#containers-atuais; copiar o bloco canônico antes de publicar. -->
+<!-- Vista de docs/arquitetura.md#containers-atuais com rótulos de persistência detalhados conforme docs/roadmap.md. -->
 
 ```mermaid
 flowchart TB
@@ -38,7 +44,7 @@ flowchart TB
     subgraph signataria["Signatária simulada"]
         sig["Signatária API<br/>Spring Boot · JAR<br/>HTTP e agendadores locais<br/>piloto limitado a uma JVM"]
         pg[("PostgreSQL<br/>schema escrituradora · V1 a V11")]
-        sig -->|"JDBC"| pg
+        sig -->|"JPA · processamento da Escrituração e agregado Opt-in<br/>SQL nativo via JPA · admissão idempotente da Escrituração<br/>JDBC · Outbox, filas de Opt-in e Agenda, projeção e fotografia"| pg
         piloto[("Kafka interno<br/>piloto local optativo")]
         sig -.->|"disparos de Escrituração"| piloto
     end
@@ -48,7 +54,7 @@ flowchart TB
 
 [Containers atuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#containers-atuais)
 
-<!-- Espelho Mermaid de docs/arquitetura.md#containers-alvo; copiar o bloco canônico antes de publicar. -->
+<!-- Vista de docs/arquitetura.md#containers-alvo com rótulos de persistência detalhados conforme docs/roadmap.md. -->
 
 ```mermaid
 flowchart TB
@@ -71,7 +77,7 @@ flowchart TB
         sw["P · Papel Worker e relay"]
         sp[("E · PostgreSQL próprio<br/>Outbox dentro da base")]
         sk[("E · Kafka próprio<br/>piloto local")]
-        sa -->|"SQL nativo via JPA · comando<br/>JDBC · Outbox"| sp
+        sa -->|"SQL nativo via JPA · comando da Escrituração<br/>JDBC · Outbox"| sp
         sw -->|"JDBC · relay<br/>JPA · processamento da Escrituração"| sp
         sw -->|"publicação Kafka"| sk
         sk -->|"consumo Kafka"| sw
