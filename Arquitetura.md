@@ -1,6 +1,6 @@
 # Arquitetura
 
-O monorepo produz dois executáveis Spring Boot. O **Banco DUP** (`duplicata-escritural-financiamento-api`) solicita autorização, consulta Duplicatas e executa suas análises. A **Signatária simulada** (`duplicata-escritural-signataria-api`) mantém a Escrituração e o Registro simulado, com PostgreSQL, migrations Flyway e agendadores locais para os processamentos duráveis.
+O monorepo produz três executáveis Spring Boot. A **API do Banco DUP** (`duplicata-escritural-financiamento-api`) solicita autorização, consulta Duplicatas e executa suas análises. A **Signatária simulada** mantém a Escrituração e o Registro simulado. Sua **API** (`duplicata-escritural-signataria-api`) atende aos contratos externos e seu **Worker** (`duplicata-escritural-signataria-worker`) executa os agendadores dos processamentos duráveis. Os dois executáveis da Signatária dependem da biblioteca interna `duplicata-escritural-signataria-processamento` e usam o mesmo schema PostgreSQL, versionado com Flyway.
 
 O Banco DUP usa `GatewayRegistradora` e `GatewayRegistradoraHttp` para consumir o REST legado autorizado. Cada instituição controla seus modelos e dados. O acesso a Duplicatas, a vigência do Opt-in e a materialização da Agenda são decididos pela Signatária. Roteamento, descoberta de participantes e interoperabilidade ficam fora da responsabilidade do Banco DUP. [Integração HTTP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/autorizacao-consulta.md) · [Escrituração durável](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md) · [Agenda Online](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md)
 
@@ -14,9 +14,11 @@ As filas de Opt-in e Agenda usam JDBC para receber comandos, reservar trabalho e
 
 O diagrama do README mostra os papéis do Sacador e do Financiador nas jornadas legada e RDE. O guia de observabilidade reúne logs, métricas, tracing e diagnóstico local. [Diagrama das jornadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#negócio-e-produto) · [Observabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/observabilidade.md)
 
-O Banco DUP também dispõe da porta interna `GatewayRde` para operar com o subconjunto local. A 5.4.8 acrescenta um serviço interno para correlacionar recibos e compor a fotografia por leituras limitadas. [Jornada RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md#jornada-do-financiador) Kafka fica restrito à instituição que o operar. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. O piloto local de Escrituração usa Kafka e Outbox em uma única JVM da Signatária. A separação operacional de API e Worker permanece planejada. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
+O Banco DUP também dispõe da porta interna `GatewayRde` para operar com o subconjunto local. A 5.4.8 acrescenta um serviço interno para correlacionar recibos e compor a fotografia por leituras limitadas. [Jornada RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md#jornada-do-financiador) Kafka fica restrito à instituição que o operar. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) Bancos, clusters, tópicos, Outbox, Inbox e modelos de domínio pertencem à sua instituição. O piloto original usava Kafka e Outbox em uma única JVM. A decisão complementar do ADR 0007 separa admissão e processamento em executáveis da mesma instituição. Interoperabilidade depende de caso de uso e aprovação. [Roadmap versionado](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md)
 
-A Signatária usa `clock_timestamp()` do próprio PostgreSQL para reservas, retentativas, vigência e autorização na Escrituração, Outbox, Opt-in, Opt-out, Agenda e autorização legada. O corte de Escrituração e Outbox é conjunto. O relógio civil do primário opera sem garantia de monotonicidade. Ajustes de hora e trocas de primário podem adiantar ou fazer regredir o tempo. O fencing protege contra tentativas substituídas. Após uma troca, confira a sincronização e o marco temporal antes da retomada. Diante de regressão ou desvio relevante, suspenda as decisões afetadas e reconcilie os efeitos. [ADR 0010](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0010-autoridade-temporal-distribuida-da-signataria.md) · [PR #32](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/32) · [Corte e rollback](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#corte-e-rollback-da-autoridade-temporal) · [Sincronização e regressão do primário](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#sincronização-e-regressão-do-relógio-do-primário)
+A Signatária usa `clock_timestamp()` do próprio PostgreSQL para reservas, retentativas, vigência e autorização na Escrituração, Outbox, Opt-in, Opt-out, Agenda e autorização legada. O corte de Escrituração e Outbox é conjunto. O relógio civil do primário opera sem garantia de monotonicidade. Ajustes de hora e trocas de primário podem adiantar ou fazer regredir o tempo. O fencing protege contra tentativas substituídas. O ensaio de separação troca executáveis sobre o mesmo primário. Após uma troca de primário, confira a sincronização e o marco temporal antes da retomada. Diante de regressão ou desvio relevante, suspenda as decisões afetadas e reconcilie os efeitos. [ADR 0010](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0010-autoridade-temporal-distribuida-da-signataria.md) · [Corte e rollback](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#corte-e-rollback-da-autoridade-temporal) · [Sincronização e regressão do primário](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#sincronização-e-regressão-do-relógio-do-primário)
+
+Com o ADR 0007 integrado à `main` no PR #37, API e Worker da Signatária têm bootJARs e imagens próprios e dependem da biblioteca interna `duplicata-escritural-signataria-processamento`. A API atende a fronteira HTTP e grava a Outbox na transação de admissão quando o piloto Kafka está habilitado. O Worker executa os agendadores, o relay e o consumidor Kafka. Ambos validam o mesmo schema PostgreSQL e dependem de uma migration pontual com credencial própria. [ADR 0007](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0007-topologia-operacional-api-worker.md)
 
 O ADR 0011 está implementado. A CI de push na `main` arquiva os bootJARs após o check **Build e testes**. O workflow de publicação confere a execução, a tentativa, o SHA e os hashes antes de empacotar cada JAR verificado com o Dockerfile da aplicação. O Docker local continua compilando a partir do código-fonte. [ADR 0011](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0011-reaproveitamento-dos-bootjars-da-ci-na-publicacao-ghcr.md) · [Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md)
 
@@ -42,11 +44,13 @@ flowchart TB
         dup["Financiamento API<br/>Spring Boot · JAR"]
     end
     subgraph signataria["Signatária simulada"]
-        sig["Signatária API<br/>Spring Boot · JAR<br/>HTTP e agendadores locais<br/>piloto limitado a uma JVM"]
+        sig["Signatária API<br/>Spring Boot · HTTP de negócio"]
+        worker["Signatária Worker<br/>Spring Boot · agendadores e relay"]
         pg[("PostgreSQL<br/>schema escrituradora · V1 a V11")]
-        sig -->|"JPA · processamento da Escrituração e agregado Opt-in<br/>SQL nativo via JPA · admissão idempotente da Escrituração<br/>JDBC · Outbox, filas de Opt-in e Agenda, projeção e fotografia"| pg
+        sig -->|"SQL nativo via JPA · admissão idempotente da Escrituração<br/>JPA · acessos convencionais<br/>JDBC · Outbox no piloto, consultas e tempo"| pg
+        worker -->|"JPA · execução<br/>SQL nativo via JPA · reserva de Escrituração<br/>JDBC · demais reservas, Outbox e tempo"| pg
         piloto[("Kafka interno<br/>piloto local optativo")]
-        sig -.->|"disparos de Escrituração"| piloto
+        worker -.->|"publicação e consumo de disparos"| piloto
     end
     dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
     dup -->|"HTTP RDE local<br/>GatewayRdeHttp"| sig
@@ -74,11 +78,11 @@ flowchart TB
     end
     subgraph signataria["Signatária simulada"]
         sa["E · Signatária API"]
-        sw["P · Papel Worker e relay"]
+        sw["E · Signatária Worker e relay"]
         sp[("E · PostgreSQL próprio<br/>Outbox dentro da base")]
         sk[("E · Kafka próprio<br/>piloto local")]
-        sa -->|"SQL nativo via JPA · comando da Escrituração<br/>JDBC · Outbox"| sp
-        sw -->|"JDBC · relay<br/>JPA · processamento da Escrituração"| sp
+        sa -->|"SQL nativo via JPA · comando da Escrituração<br/>JPA · acessos convencionais<br/>JDBC · Outbox no piloto"| sp
+        sw -->|"JPA · execução<br/>SQL nativo via JPA · reserva de Escrituração<br/>JDBC · relay"| sp
         sw -->|"publicação Kafka"| sk
         sk -->|"consumo Kafka"| sw
     end
@@ -95,8 +99,8 @@ flowchart TB
     classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
-    class ba,br,sa,sp,sk existente
-    class sw,agente,mcp,regulacao planejado
+    class ba,br,sa,sw,sp,sk existente
+    class agente,mcp,regulacao planejado
     class bw,bp,bk condicionado
 ```
 
