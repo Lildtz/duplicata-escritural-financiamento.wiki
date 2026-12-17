@@ -10,6 +10,8 @@ A triagem por IUD é um caso de uso interno do Banco DUP no perfil `local`. Ela 
 
 A seleção nominal por IUDs é interna ao Banco DUP no perfil `local`. `ServicoSelecaoNominalRde` usa a consulta em lote de `ServicoJornadaRde`, o motor de elegibilidade da 5.1 e o cálculo de concentração compartilhado com a análise histórica. A seleção mantém os IUDs da fotografia autorizada. A análise histórica usa os UUIDs e a validação da posição. A Signatária mantém a decisão de acesso por leitura. [Componentes do Banco DUP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#banco-dup) · [Seleção nominal](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/elegibilidade-duplicatas.md#seleção-nominal-de-múltiplos-iuds)
 
+O Banco DUP reutiliza a seleção nominal e as evidências de uma única leitura em lote pelo `GatewayRde`. O motor Java calcula o desconto comercial simples, com taxa mensal prefixada e dias corridos divididos por 30. A composição avalia o IOF-Crédito por operação dentro do recorte fiscal e usa a tarifa informada para estimar o líquido. A Signatária revalida o Opt-in a cada leitura protegida. [Componentes do Banco DUP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#banco-dup) · [ADR 0012](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0012-simulacao-de-desconto-de-duplicatas.md)
+
 A Signatária usa Spring Data JPA nas operações convencionais do Opt-in. A Agenda adquire o lock compartilhado por JPA, e o Opt-out usa `FOR UPDATE` nativo para manter a exclusão contra `FOR KEY SHARE`. A escrita do Opt-in e a conclusão do comando via JDBC compartilham uma transação. [Autorização e concorrência](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#autorização-e-concorrência)
 
 Na materialização da Agenda, a Escrituração usa `JdbcClient` para projetar em uma instrução PostgreSQL somente os fatos necessários do JSONB. A leitura ocorre na transação que mantém o lock do Opt-in original. [Guia da Agenda](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agenda-online.md#fronteiras-e-identidades)
@@ -33,6 +35,7 @@ O ADR 0011 está implementado. A CI de push na `main` arquiva os bootJARs após 
 - [ADR 0009 — Contrato RDE local e limites de interoperabilidade](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0009-contrato-rde-local-e-limites-de-interoperabilidade.md)
 - [ADR 0010 — Autoridade temporal distribuída da Signatária](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0010-autoridade-temporal-distribuida-da-signataria.md)
 - [ADR 0011 — Reaproveitamento dos bootJARs da CI na publicação GHCR](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0011-reaproveitamento-dos-bootjars-da-ci-na-publicacao-ghcr.md)
+- [ADR 0012 — Simulação de desconto de duplicatas escriturais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0012-simulacao-de-desconto-de-duplicatas.md)
 - [Índice de ADRs](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
 
 ## Arquitetura atual e alvo

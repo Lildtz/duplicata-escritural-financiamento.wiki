@@ -4,6 +4,8 @@ Antecipar recebíveis exige saber quais Duplicatas Escriturais existem, obter au
 
 Na `main`, a Signatária recebe e processa Escrituração Manual de forma durável, atribui IUD simulado e oferece consulta autorizada legada, Opt-in, Opt-out e Agenda Online. O Banco DUP avalia a elegibilidade das Duplicatas consultadas pelo REST legado. O Banco DUP usa o adapter da 5.4.7 e o serviço da 5.4.8 para compor a jornada interna do Financiador. [Adapter RDE](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md) As análises de concentração nominal, Histórico de Liquidações e exposição de crédito usam posições históricas simuladas.
 
+No perfil `local`, o Banco DUP simula o desconto de duplicatas selecionadas em uma fotografia autorizada. O cálculo usa saldo remanescente comprovado e apresenta líquido estimado quando há premissas fiscais suficientes e tarifa conhecida. [Contrato interno da simulação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adapter-rde-banco-dup.md#simulação-de-desconto-por-iud)
+
 O piloto local usa Kafka internamente para disparar a Escrituração e opera em uma única JVM da Signatária. O PostgreSQL preserva a recuperação quando o broker fica indisponível. [Piloto Kafka](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#piloto-com-kafka)
 
 - **Negócio e produto.** Conheça os participantes, as duas jornadas de autorização e as etapas futuras do crédito. [Fluxo da duplicata](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Fluxo-da-duplicata)
