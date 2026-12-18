@@ -38,11 +38,13 @@ O ADR 0011 está implementado. A CI de push na `main` arquiva os bootJARs após 
 - [ADR 0012 — Simulação de desconto de duplicatas escriturais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0012-simulacao-de-desconto-de-duplicatas.md)
 - [Índice de ADRs](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
 
+O MCP de Financiamento integra a API do Banco DUP. O adapter usa Streamable HTTP sem sessão no próprio executável e requer habilitação explícita no perfil local, com HTTPS e cadeia de segurança dedicada. O agente de financiamento permanece planejado. [ADR 0013](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
+
 ## Arquitetura atual e alvo
 
 As visões separam os executáveis e a persistência em uso das evoluções planejadas ou condicionadas.
 
-<!-- Vista de docs/arquitetura.md#containers-atuais com rótulos de persistência detalhados conforme docs/roadmap.md. -->
+<!-- Espelho Mermaid de docs/arquitetura.md#containers-atuais. -->
 
 ```mermaid
 flowchart TB
@@ -54,7 +56,7 @@ flowchart TB
         sig["Signatária API<br/>Spring Boot · HTTP de negócio"]
         worker["Signatária Worker<br/>Spring Boot · agendadores e relay"]
         pg[("PostgreSQL<br/>schema escrituradora · V1 a V11")]
-        sig -->|"SQL nativo via JPA · admissão idempotente da Escrituração<br/>JPA · acessos convencionais<br/>JDBC · Outbox no piloto, consultas e tempo"| pg
+        sig -->|"SQL nativo via JPA · admissão idempotente da Escrituração<br/>JPA · acessos convencionais<br/>JDBC · Outbox, consultas e tempo"| pg
         worker -->|"JPA · execução<br/>SQL nativo via JPA · reserva de Escrituração<br/>JDBC · demais reservas, Outbox e tempo"| pg
         piloto[("Kafka interno<br/>piloto local optativo")]
         worker -.->|"publicação e consumo de disparos"| piloto
@@ -65,13 +67,13 @@ flowchart TB
 
 [Containers atuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#containers-atuais)
 
-<!-- Vista de docs/arquitetura.md#containers-alvo com rótulos de persistência detalhados conforme docs/roadmap.md. -->
+<!-- Espelho Mermaid de docs/arquitetura.md#containers-alvo. -->
 
 ```mermaid
 flowchart TB
     accTitle: Containers alvo com mensageria isolada por instituição
     subgraph banco["Banco DUP"]
-        ba["E · Banco DUP API"]
+        ba["E · Banco DUP API<br/>MCP · Transporte e ferramenta de simulação integrados"]
         bw["C · Papel Worker"]
         br["E · Adapter RDE<br/>componente interno"]
         bp[("C · PostgreSQL próprio")]
@@ -88,26 +90,24 @@ flowchart TB
         sw["E · Signatária Worker e relay"]
         sp[("E · PostgreSQL próprio<br/>Outbox dentro da base")]
         sk[("E · Kafka próprio<br/>piloto local")]
-        sa -->|"SQL nativo via JPA · comando da Escrituração<br/>JPA · acessos convencionais<br/>JDBC · Outbox no piloto"| sp
+        sa -->|"SQL nativo via JPA · comando da Escrituração<br/>JPA · acessos convencionais<br/>JDBC · Outbox"| sp
         sw -->|"JPA · execução<br/>SQL nativo via JPA · reserva de Escrituração<br/>JDBC · relay"| sp
         sw -->|"publicação Kafka"| sk
         sk -->|"consumo Kafka"| sw
     end
     subgraph ia["Capacidades futuras"]
         agente["P · Agente de IA financiador"]
-        mcp["P · MCP de financiamento"]
         regulacao["P · Regulation MCP Server"]
-        agente -.->|"MCP"| mcp
         agente -.->|"MCP"| regulacao
     end
-    mcp -.->|"API do Banco DUP"| ba
+    agente -.->|"MCP"| ba
     regulacao -.->|"consulta a fontes oficiais"| fontes["Documentação pública"]
     br -->|"REST/HTTPS RDE"| sa
     classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
     class ba,br,sa,sw,sp,sk existente
-    class agente,mcp,regulacao planejado
+    class agente,regulacao planejado
     class bw,bp,bk condicionado
 ```
 

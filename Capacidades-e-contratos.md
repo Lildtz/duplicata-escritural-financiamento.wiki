@@ -31,6 +31,10 @@ A 5.4.6.2 agrupa a fotografia por Unidade representada e soma o valor nominal. A
 
 Os contratos da Signatária são consultáveis por OpenAPI e Swagger UI no perfil `local`. Os documentos públicos da B3 orientam o subconjunto simulado. Schemas oficiais restritos continuam sem verificação. [Execução local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md) · [Execução e testes](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/README.md#execução-e-testes) · [Lacunas contratuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/opt-in-rde.md#lacunas-contratuais-remanescentes)
 
+### MCP de Financiamento
+
+A ferramenta local `simular_desconto_duplicatas` avalia IUDs de uma fotografia autorizada. O Banco DUP verifica o vínculo provisionado entre Financiador, Sacador e Agenda antes da consulta RDE e executa a simulação em Java determinístico. [Contrato e autorização](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
+
 ## Processamento durável e persistência
 
 O piloto local da Escrituração opera em uma única JVM da Signatária e registra comando e Outbox na mesma transação. O consumidor Kafka e a varredura PostgreSQL usam a mesma máquina de estados. Ao reativar o piloto, o relay retoma a Outbox pendente. Admissões feitas com o piloto desativado seguem pela varredura PostgreSQL, sem publicação retroativa. [Piloto Kafka](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#piloto-com-kafka) · [Ativação e desativação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#piloto-kafka-da-escrituração)
