@@ -38,7 +38,7 @@ O ADR 0011 está implementado. A CI de push na `main` arquiva os bootJARs após 
 - [ADR 0012 — Simulação de desconto de duplicatas escriturais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0012-simulacao-de-desconto-de-duplicatas.md)
 - [Índice de ADRs](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
 
-O MCP de Financiamento integra a API do Banco DUP. O adapter usa Streamable HTTP sem sessão no próprio executável e requer habilitação explícita no perfil local, com HTTPS e cadeia de segurança dedicada. O agente de financiamento permanece planejado. [ADR 0013](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
+O MCP de Financiamento integra a API do Banco DUP. O adapter usa Streamable HTTP sem sessão no próprio executável e requer habilitação explícita no perfil local, com HTTPS e cadeia de segurança dedicada. O Agente de Financiamento foi integrado como CLI local, com Ollama para interpretação e MCP HTTPS para a simulação no Banco DUP. [ADR 0014](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0014-agente-local-de-financiamento.md) · [ADR 0013](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
 
 ## Arquitetura atual e alvo
 
@@ -51,6 +51,8 @@ flowchart TB
     accTitle: Containers atuais do Banco DUP e da Signatária
     subgraph banco["Banco DUP"]
         dup["Financiamento API<br/>Spring Boot · JAR"]
+        cli["Agente de Financiamento<br/>CLI local · bootJAR"]
+        cli -->|"MCP HTTPS local"| dup
     end
     subgraph signataria["Signatária simulada"]
         sig["Signatária API<br/>Spring Boot · HTTP de negócio"]
@@ -61,6 +63,7 @@ flowchart TB
         piloto[("Kafka interno<br/>piloto local optativo")]
         worker -.->|"publicação e consumo de disparos"| piloto
     end
+    cli -->|"inferência local"| ollama["Ollama"]
     dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
     dup -->|"HTTP RDE local<br/>GatewayRdeHttp"| sig
 ```
@@ -95,19 +98,21 @@ flowchart TB
         sw -->|"publicação Kafka"| sk
         sk -->|"consumo Kafka"| sw
     end
-    subgraph ia["Capacidades futuras"]
-        agente["P · Agente de IA financiador"]
+    subgraph ia["Agente e capacidades de IA"]
+        agente["E · Agente de Financiamento · CLI local"]
+        ollama["E · Ollama local"]
+        agente -->|"inferência local"| ollama
         regulacao["P · Regulation MCP Server"]
         agente -.->|"MCP"| regulacao
     end
-    agente -.->|"MCP"| ba
+    agente -->|"MCP HTTPS · simulação"| ba
     regulacao -.->|"consulta a fontes oficiais"| fontes["Documentação pública"]
     br -->|"REST/HTTPS RDE"| sa
     classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
-    class ba,br,sa,sw,sp,sk existente
-    class agente,regulacao planejado
+    class ba,br,sa,sw,sp,sk,agente,ollama existente
+    class regulacao planejado
     class bw,bp,bk condicionado
 ```
 

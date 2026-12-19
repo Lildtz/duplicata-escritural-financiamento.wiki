@@ -23,7 +23,8 @@ flowchart TB
     fin["Financiador no fluxo RDE local"] -->|"REST local · informe de Opt-in, Opt-out<br/>e solicitação e consulta da Agenda"| sig
     banco["Banco DUP<br/>Agente Financiador e análise própria"] -->|"REST legado local · autorização e consulta"| sig
     banco -->|"REST RDE local · operações individuais"| sig
-    agente["Planejado · agente de IA financiador"] -.->|"MCP de financiamento"| banco
+    agente["Agente de Financiamento · CLI local"] -->|"MCP HTTPS · simulação"| banco
+    agente -->|"inferência local"| ollama["Ollama"]
     agente -.->|"MCP"| mcp["Planejado · servidor de regulação"]
     mcp -.->|"consulta pública"| fontes["Fontes regulatórias oficiais"]
 ```

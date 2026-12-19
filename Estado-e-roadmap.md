@@ -60,6 +60,14 @@ O **hardening de segurança do PR #41** corrigiu quatro CVEs nas bases das aplic
 
 **MCP Server.** O transporte local protegido, a ferramenta de simulação e a validação vertical foram integrados à `main` no merge `e54f570`, com CI pós-merge aprovada. A publicação foi bloqueada por divergência de identidade ou versão de `nimbus-jose-jwt-10.9.1.jar` no Banco DUP e por inventário Java incompleto na API e no Worker da Signatária. A causa da divergência permanece indeterminada, e a investigação foi postergada. [PR #52](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/52) · [Evidências de Continuous Delivery](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md#encerramento-de-security-e-publicação-do-mcp-server)
 
+## Agente de Financiamento
+
+A CLI local com Ollama foi integrada à `main` pelo [PR #54](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/54), no merge `089252c21c0c7403ea7d0c0fd1d299af02c4175d`, com CI pós-merge aprovada. O aceite operacional com LLM real aguarda RAM suficiente. O workflow de publicação das imagens da plataforma terminou com falha e os digests do merge seguem sem confirmação. [CI pós-merge](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/50418460891) · [Publicar imagens](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/50419290486) · [ADR 0014](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0014-agente-local-de-financiamento.md)
+
+A consolidação documental foi integrada à main pelo [PR #55](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/55). A CI pós-merge foi aprovada e o workflow de publicação no GHCR terminou com falha para essa revisão. [Merge 1bfe486](https://github.com/Lildtz/duplicata-escritural-financiamento/commit/1bfe48693cc8a69b91f3b4e7c987bf022e9a460c)
+
+A evolução planejada permitirá selecionar Ollama local ou OpenAI por configuração, sem fallback faturável automático. [Roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#múltiplos-provedores-de-llm)
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
