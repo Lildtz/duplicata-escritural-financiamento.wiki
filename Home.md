@@ -16,6 +16,8 @@ A CLI do Banco DUP interpreta pedidos de simulação de desconto e solicita conf
 
 A consulta regulatória local oferece busca lexical, recuperação semântica e síntese optativas e integração ao agente via MCP stdio. O aceite operacional com modelos reais está pendente. [Consulta regulatória](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Consulta-regulatoria)
 
+A CLI local oferece sessão financeira optativa com memória das últimas premissas. O operador pode retomar uma simulação no mesmo recorte de Agenda e IUDs, com nova confirmação. A consulta regulatória tem invocação própria. A implementação técnica está integrada à main e o aceite com modelos reais permanece pendente. [Guia do agente](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md)
+
 ## Contexto da plataforma
 
 <!-- Espelho Mermaid de docs/arquitetura.md#contexto-do-sistema; copiar o bloco canônico antes de publicar. -->
@@ -27,10 +29,10 @@ flowchart TB
     fin["Financiador no fluxo RDE local"] -->|"REST local · informe de Opt-in, Opt-out<br/>e solicitação e consulta da Agenda"| sig
     banco["Banco DUP<br/>Agente Financiador e análise própria"] -->|"REST legado local · autorização e consulta"| sig
     banco -->|"REST RDE local · operações individuais"| sig
-    agente["Agente de Financiamento · CLI local"] -->|"MCP HTTPS · simulação"| banco
+    agente["Agente de Financiamento · CLI local<br/>Sessão financeira optativa"] -->|"MCP HTTPS · simulação confirmada"| banco
     agente -->|"inferência financeira local"| ollama["Ollama local"]
     agente -->|"inferência financeira HTTPS opcional"| openai["OpenAI"]
-    agente -->|"MCP stdio · consulta explícita"| regulacao["Consulta regulatória local"]
+    agente -->|"MCP stdio · modo regulatório independente"| regulacao["Consulta regulatória local"]
     regulacao -->|"RAG optativo · embeddings e síntese"| ollama
     fontes["Fontes regulatórias oficiais"] -->|"curadoria fora da consulta"| catalogo["Catálogo local"]
     regulacao -->|"fichas e busca lexical offline"| catalogo

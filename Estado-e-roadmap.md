@@ -71,6 +71,10 @@ A consolidação documental foi integrada à main pelo [PR #55](https://github.c
 - **Recuperação do GHCR concluída.** O [PR #58](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/58) integrou a correção da reconciliação Java. A API do Banco DUP e o par API/Worker da Signatária foram publicados para a revisão `fdf544f467f16983cbcd23da2bd2eaf4f23442d0`, a partir da tentativa 1 da CI `50824243602`. [Digests e evidências](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/continuous-delivery.md#aceite-operacional-da-recuperação-do-ghcr)
 - **Aceite operacional.** Ollama e OpenAI reais permanecem pendentes. O piloto Ollama aguarda RAM suficiente para o modelo e a fixture. O contrato OpenAI foi validado com HTTP simulado e credenciais fictícias. [ADR 0015](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0015-provedores-llm-agente-financiamento.md)
 
+Os três incrementos do ADR 0017 estão integrados à main pelo PR #62. A CI pós-merge foi aprovada e a publicação da plataforma no GHCR foi concluída para o merge 9d718361a2c1a889f3a8297dc290529746d2d7c4. A CLI é executada localmente pelo bootJAR. O aceite operacional depende de comparação de RAM, latência e tamanho do prompt com modelos reais e da verificação do comportamento no limite da janela do Ollama.
+
+[ADR 0017](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0017-memoria-conversacional-do-agente-financiamento.md#integração-e-aceite-operacional) · [Roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#memória-conversacional-de-sessão)
+
 ## Visões de arquitetura e decisões
 
 [Visões atuais e planejadas](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [Mapa de domínio e modelo persistido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/modelo-de-dominio-e-dados.md) · [ADRs e estados de implementação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)

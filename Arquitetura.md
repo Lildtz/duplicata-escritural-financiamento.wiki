@@ -55,8 +55,8 @@ flowchart TB
     accTitle: Containers atuais do Banco DUP e da Signatária
     subgraph banco["Banco DUP"]
         dup["Financiamento API<br/>Spring Boot · JAR"]
-        cli["Agente de Financiamento<br/>CLI local · bootJAR"]
-        cli -->|"MCP HTTPS local · simular_desconto_duplicatas"| dup
+        cli["Agente de Financiamento<br/>CLI local · bootJAR<br/>Premissas em memória no modo financeiro"]
+        cli -->|"MCP HTTPS local · simulação após validação e confirmação"| dup
     end
     subgraph signataria["Signatária simulada"]
         sig["Signatária API<br/>Spring Boot · HTTP de negócio"]
@@ -69,7 +69,7 @@ flowchart TB
     end
     cli -->|"inferência financeira local"| ollama["Ollama local"]
     cli -->|"inferência financeira HTTPS opcional"| openai["OpenAI"]
-    cli -->|"MCP stdio · consultar_regulacao"| regulacao["Consulta regulatória · Java 21<br/>CLI ou subprocesso sob demanda"]
+    cli -->|"MCP stdio · modo regulatório com ambiente mínimo"| regulacao["Consulta regulatória · Java 21<br/>CLI ou subprocesso sob demanda"]
     regulacao -->|"busca lexical e evidências"| catalogo["Catálogo local de fichas"]
     regulacao -->|"recuperação semântica optativa"| indice["Índice vetorial local reconstruível"]
     regulacao -->|"HTTP local · embeddings e síntese optativos"| ollama
@@ -108,17 +108,17 @@ flowchart TB
         sk -->|"consumo Kafka"| sw
     end
     subgraph ia["Agente e capacidades de IA"]
-        agente["E · Agente de Financiamento · CLI local"]
+        agente["E · Agente de Financiamento · CLI local<br/>Premissas em memória no modo financeiro"]
         ollama["E · Ollama local"]
         agente -->|"inferência financeira local"| ollama
         openai["E · OpenAI"]
         agente -->|"inferência financeira HTTPS opcional"| openai
         regulacao["E · Consulta regulatória · subprocesso sob demanda"]
-        agente -->|"MCP stdio · consulta explícita"| regulacao
+        agente -->|"MCP stdio · modo regulatório com ambiente mínimo"| regulacao
         regulacao -->|"RAG optativo · embeddings e síntese"| ollama
         regulacao -->|"recuperação semântica optativa"| indice["E · Índice vetorial local"]
     end
-    agente -->|"MCP HTTPS · simulação"| ba
+    agente -->|"MCP HTTPS · simulação após validação e confirmação"| ba
     fontes["Documentação pública oficial"] -->|"curadoria fora da consulta"| catalogo["E · Catálogo local"]
     regulacao -->|"busca lexical offline"| catalogo
     br -->|"REST/HTTPS RDE"| sa
@@ -140,7 +140,7 @@ E — Existente; P — Planejado; C — Condicionado.
 flowchart TD
     accTitle: Consulta regulatória e caminhos optativos do RAG
     cli["CLI regulatória"] --> lexical["Busca lexical e verificação da cobertura temporal"]
-    agente["Agente · modo --regulacao"] -->|"MCP stdio · subprocesso sob demanda"| lexical
+    agente["Agente · invocação --regulacao"] -->|"MCP stdio · subprocesso com ambiente mínimo"| lexical
     catalogo["Catálogo local revisado"] --> lexical
     lexical -->|"fichas com cobertura aplicável"| fichas["Fichas rastreáveis"]
     lexical -->|"sem correspondência lexical e com índice configurado"| semantica["Recuperação semântica · data e limiar"]

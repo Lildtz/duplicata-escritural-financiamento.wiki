@@ -37,6 +37,10 @@ A ferramenta local `simular_desconto_duplicatas` avalia IUDs de uma fotografia a
 
 A CLI descobre o schema de `simular_desconto_duplicatas` e valida a proposta de argumentos. A descoberta MCP e a interpretação compartilham 30 s. A CLI executa até uma chamada da ferramenta após confirmação explícita, mantém a espera pelo operador fora do prazo ativo e preserva o resultado estruturado do Banco DUP. Falhas de inferência encerram a execução sem reenvio ou fallback. [Guia da CLI](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md) · [Contrato MCP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
 
+A CLI guarda em memória por sessão apenas Agenda, lista ordenada de IUDs, taxa mensal, enquadramento de IOF e tarifa. A retomada exige comando explícito. Uma mudança no recorte exige um pedido completo. Cada turno redescobre o schema MCP, valida os argumentos e exige novo SIM. O Banco DUP revalida a autorização e relê a fotografia pela RDE. A Signatária revalida o Opt-in a cada leitura protegida. Recusa de acesso ou falha que possa representá-la limpa a memória. A consulta regulatória usa MCP stdio com ambiente mínimo em execução própria.
+
+[Sequência da retomada](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md#sequência-da-retomada-financeira) · [Fluxo regulatório](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/consulta-regulatoria.md#fluxo-de-consulta-e-rag)
+
 ### Consulta regulatória
 
 O modo `--regulacao` aciona `consultar_regulacao` por MCP stdio em subprocesso local sob demanda. A entrada inclui pergunta, data de referência e síntese optativa. O resultado estruturado indica cobertura temporal, estado da recuperação, revisão do catálogo, fichas e referências da síntese. O agente valida os schemas, limita o prazo e isola as credenciais de financiamento e OpenAI. [Consulta regulatória](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Consulta-regulatoria)
