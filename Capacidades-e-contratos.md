@@ -37,6 +37,10 @@ A ferramenta local `simular_desconto_duplicatas` avalia IUDs de uma fotografia a
 
 A CLI descobre o schema de `simular_desconto_duplicatas` e valida a proposta de argumentos. A descoberta MCP e a interpretação compartilham 30 s. A CLI executa até uma chamada da ferramenta após confirmação explícita, mantém a espera pelo operador fora do prazo ativo e preserva o resultado estruturado do Banco DUP. Falhas de inferência encerram a execução sem reenvio ou fallback. [Guia da CLI](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md) · [Contrato MCP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
 
+### Consulta regulatória
+
+O modo `--regulacao` aciona `consultar_regulacao` por MCP stdio em subprocesso local sob demanda. A entrada inclui pergunta, data de referência e síntese optativa. O resultado estruturado indica cobertura temporal, estado da recuperação, revisão do catálogo, fichas e referências da síntese. O agente valida os schemas, limita o prazo e isola as credenciais de financiamento e OpenAI. [Consulta regulatória](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Consulta-regulatoria)
+
 ## Processamento durável e persistência
 
 O piloto local da Escrituração opera em uma única JVM da Signatária e registra comando e Outbox na mesma transação. O consumidor Kafka e a varredura PostgreSQL usam a mesma máquina de estados. Ao reativar o piloto, o relay retoma a Outbox pendente. Admissões feitas com o piloto desativado seguem pela varredura PostgreSQL, sem publicação retroativa. [Piloto Kafka](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/processamento-assincrono-escrituracao.md#piloto-com-kafka) · [Ativação e desativação](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/infra/local/README.md#piloto-kafka-da-escrituração)
