@@ -38,7 +38,9 @@ O ADR 0011 está implementado. A CI de push na `main` arquiva os bootJARs após 
 - [ADR 0012 — Simulação de desconto de duplicatas escriturais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0012-simulacao-de-desconto-de-duplicatas.md)
 - [Índice de ADRs](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/README.md)
 
-O MCP de Financiamento integra a API do Banco DUP. O adapter usa Streamable HTTP sem sessão no próprio executável e requer habilitação explícita no perfil local, com HTTPS e cadeia de segurança dedicada. O Agente de Financiamento foi integrado como CLI local, com Ollama para interpretação e MCP HTTPS para a simulação no Banco DUP. [ADR 0014](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0014-agente-local-de-financiamento.md) · [ADR 0013](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
+O MCP de Financiamento integra a API do Banco DUP. O adapter usa Streamable HTTP sem sessão no próprio executável e requer habilitação explícita no perfil local, com HTTPS e cadeia de segurança dedicada.
+
+A CLI usa um `ChatModel` por execução. A inferência usa Ollama local ou, mediante habilitação explícita, OpenAI via HTTPS. A fronteira financeira da CLI é o MCP HTTPS local do Banco DUP. O Banco DUP aplica autorização e cálculo determinístico. A Signatária revalida o Opt-in. [Diagramas de arquitetura](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [ADR 0015](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0015-provedores-llm-agente-financiamento.md)
 
 ## Arquitetura atual e alvo
 
@@ -64,6 +66,7 @@ flowchart TB
         worker -.->|"publicação e consumo de disparos"| piloto
     end
     cli -->|"inferência local"| ollama["Ollama"]
+    cli -->|"inferência HTTPS opcional"| openai["OpenAI"]
     dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
     dup -->|"HTTP RDE local<br/>GatewayRdeHttp"| sig
 ```
@@ -102,6 +105,8 @@ flowchart TB
         agente["E · Agente de Financiamento · CLI local"]
         ollama["E · Ollama local"]
         agente -->|"inferência local"| ollama
+        openai["E · OpenAI"]
+        agente -->|"inferência HTTPS opcional"| openai
         regulacao["P · Regulation MCP Server"]
         agente -.->|"MCP"| regulacao
     end
@@ -111,7 +116,7 @@ flowchart TB
     classDef existente fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef planejado fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef condicionado fill:#ffedd5,stroke:#c2410c,stroke-dasharray:4 3,color:#431407
-    class ba,br,sa,sw,sp,sk,agente,ollama existente
+    class ba,br,sa,sw,sp,sk,agente,ollama,openai existente
     class regulacao planejado
     class bw,bp,bk condicionado
 ```

@@ -35,7 +35,7 @@ Os contratos da Signatária são consultáveis por OpenAPI e Swagger UI no perfi
 
 A ferramenta local `simular_desconto_duplicatas` avalia IUDs de uma fotografia autorizada. O Banco DUP verifica o vínculo provisionado entre Financiador, Sacador e Agenda antes da consulta RDE e executa a simulação em Java determinístico. [Contrato e autorização](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
 
-A CLI do Agente de Financiamento interpreta o pedido em português com Ollama local, valida os argumentos e solicita confirmação do operador antes de chamar a ferramenta uma única vez. O Banco DUP mantém a autorização e o cálculo. [Guia de execução](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md)
+A CLI descobre o schema de `simular_desconto_duplicatas` e valida a proposta de argumentos. A descoberta MCP e a interpretação compartilham 30 s. A CLI executa até uma chamada da ferramenta após confirmação explícita, mantém a espera pelo operador fora do prazo ativo e preserva o resultado estruturado do Banco DUP. Falhas de inferência encerram a execução sem reenvio ou fallback. [Guia da CLI](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md) · [Contrato MCP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0013-transporte-e-seguranca-do-mcp-de-financiamento.md)
 
 ## Processamento durável e persistência
 

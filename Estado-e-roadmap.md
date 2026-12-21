@@ -66,7 +66,9 @@ A CLI local com Ollama foi integrada à `main` pelo [PR #54](https://github.com/
 
 A consolidação documental foi integrada à main pelo [PR #55](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/55). A CI pós-merge foi aprovada e o workflow de publicação no GHCR terminou com falha para essa revisão. [Merge 1bfe486](https://github.com/Lildtz/duplicata-escritural-financiamento/commit/1bfe48693cc8a69b91f3b4e7c987bf022e9a460c)
 
-A evolução planejada permitirá selecionar Ollama local ou OpenAI por configuração, sem fallback faturável automático. [Roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#múltiplos-provedores-de-llm)
+- **Integração.** Os três incrementos do ADR 0015 estão na `main` pelo PR #56. O check **Build e testes** foi aprovado para a revisão candidata `2900f91db4b0986cd2f363758c79d8936f35a767`. A CI pós-merge foi aprovada para o SHA do merge. [PR #56](https://github.com/Lildtz/duplicata-escritural-financiamento/pull/56) · [CI do PR](https://github.com/Lildtz/duplicata-escritural-financiamento/actions/runs/50523446974)
+- **Publicação.** A publicação das imagens da plataforma para o merge do PR #56 permanece sem confirmação no GHCR. A última falha registrada para a entrega do agente corresponde ao merge do PR #54. Recuperar a publicação e confirmar os digests do Banco DUP e do par API/Worker da Signatária é a próxima prioridade. A CLI é distribuída como bootJAR. [Roadmap](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/roadmap.md#recuperação-da-publicação-no-ghcr)
+- **Aceite operacional.** Ollama e OpenAI reais permanecem pendentes. O piloto Ollama aguarda RAM suficiente para o modelo e a fixture. O contrato OpenAI foi validado com HTTP simulado e credenciais fictícias. [ADR 0015](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0015-provedores-llm-agente-financiamento.md)
 
 ## Visões de arquitetura e decisões
 
