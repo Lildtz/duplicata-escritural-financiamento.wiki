@@ -44,6 +44,10 @@ O MCP de Financiamento integra a API do Banco DUP. O adapter usa Streamable HTTP
 
 A CLI usa um `ChatModel` por execução. A inferência usa Ollama local ou, mediante habilitação explícita, OpenAI via HTTPS. A fronteira financeira da CLI é o MCP HTTPS local do Banco DUP. O Banco DUP aplica autorização e cálculo determinístico. A Signatária revalida o Opt-in. [Diagramas de arquitetura](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md) · [ADR 0015](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0015-provedores-llm-agente-financiamento.md)
 
+### Avaliações de IA e controle de custos
+
+O ADR 0018 integrou avaliações determinísticas do agente e do RAG regulatório. A CI usa modelos simulados. Os ensaios OpenAI exigem autorização explícita por experimento, dados fictícios e limites prévios de chamadas, tokens e custo. Ollama é o padrão local. O fallback automático para provedores faturáveis é proibido. [ADR 0018](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0018-ai-evals-reproduziveis.md)
+
 ## Arquitetura atual e alvo
 
 As visões separam os executáveis e a persistência em uso das evoluções planejadas ou condicionadas.
