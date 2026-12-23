@@ -14,9 +14,11 @@ O piloto local usa Kafka internamente para disparar a Escrituração e opera em 
 
 A CLI do Banco DUP interpreta pedidos de simulação de desconto e solicita confirmação das premissas antes de chamar o MCP. Ollama local é o padrão. OpenAI é habilitado por configuração explícita para o piloto com dados fictícios. O aceite operacional com LLMs reais permanece pendente. [Guia da CLI](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md)
 
-A consulta regulatória local oferece busca lexical, recuperação semântica e síntese optativas e integração ao agente via MCP stdio. O aceite operacional com modelos reais está pendente. [Consulta regulatória](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Consulta-regulatoria)
+A consulta regulatória local oferece busca lexical, busca semântica e síntese optativas e integração ao agente via MCP stdio. O aceite operacional com modelos reais está pendente. [Consulta regulatória](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Consulta-regulatoria)
 
-A CLI local oferece sessão financeira optativa com memória das últimas premissas. O operador pode retomar uma simulação no mesmo recorte de Agenda e IUDs, com nova confirmação. A consulta regulatória tem invocação própria. A implementação técnica está integrada à main e o aceite com modelos reais permanece pendente. [Guia do agente](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md)
+A CLI local oferece sessão financeira optativa com memória das últimas premissas. O usuário pode retomar uma simulação no mesmo recorte de Agenda e IUDs, com nova confirmação. A consulta regulatória tem invocação própria. A implementação técnica está integrada à main e o aceite com modelos reais permanece pendente. [Guia do agente](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md)
+
+O dashboard de observabilidade de IA reúne inferência, orçamento e jornadas MCP e RAG. As capturas usam modelos simulados e dados fictícios. [Observabilidade de IA](https://github.com/Lildtz/duplicata-escritural-financiamento/wiki/Arquitetura#observabilidade-de-ia) · [Glossário](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/glossario.md)
 
 ## Contexto da plataforma
 
@@ -35,7 +37,7 @@ flowchart TB
     agente -->|"MCP stdio · modo regulatório independente"| regulacao["Consulta regulatória local"]
     regulacao -->|"RAG optativo · embeddings e síntese"| ollama
     fontes["Fontes regulatórias oficiais"] -->|"curadoria fora da consulta"| catalogo["Catálogo local"]
-    regulacao -->|"fichas e busca lexical offline"| catalogo
+    regulacao -->|"evidências regulatórias e busca lexical offline"| catalogo
 ```
 
 [Contexto e demais visões](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#contexto-do-sistema)

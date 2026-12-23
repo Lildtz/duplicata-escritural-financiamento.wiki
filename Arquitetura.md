@@ -48,6 +48,39 @@ A CLI usa um `ChatModel` por execução. A inferência usa Ollama local ou, medi
 
 O ADR 0018 integrou avaliações determinísticas do agente e do RAG regulatório. A CI usa modelos simulados. Os ensaios OpenAI exigem autorização explícita por experimento, dados fictícios e limites prévios de chamadas, tokens e custo. Ollama é o padrão local. O fallback automático para provedores faturáveis é proibido. [ADR 0018](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/adr/0018-ai-evals-reproduziveis.md)
 
+## Observabilidade de IA
+
+O Agente de Financiamento usa MCP HTTPS para chamar o Banco DUP e MCP stdio para a consulta regulatória explícita. O contexto W3C correlaciona etapas da interação e segue até a leitura RDE via HTTP. As CLIs produzem snapshots OpenMetrics optativos. A visualização usa Prometheus e Grafana, com uma TSDB por snapshot.
+
+```mermaid
+flowchart LR
+    agente["CLI do agente"]
+    banco["API Banco DUP"]
+    sig["API Signatária"]
+    reg["CLI regulatória"]
+    snap["Snapshot OpenMetrics de uma JVM"]
+    tsdb["Prometheus de replay · TSDB isolada"]
+    gra["Grafana · Observabilidade de IA"]
+
+    agente -->|"MCP HTTPS · traceparent"| banco
+    banco -->|"RDE HTTP · traceparent"| sig
+    agente -->|"MCP stdio · traceparent em params._meta"| reg
+    agente -.->|"Coleta optativa"| snap
+    reg -.->|"Coleta optativa"| snap
+    snap -->|"Importação por promtool"| tsdb
+    tsdb -->|"Datasource Prometheus"| gra
+```
+
+[Diagrama de observabilidade e implantação local](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#observabilidade-de-ia-e-correlação-distribuída) · [Containers atuais](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/arquitetura.md#containers-atuais) · [Sequência da retomada financeira](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/agente-financiamento.md#sequência-da-retomada-financeira) · [Spans sanitizados](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/evidencias/observabilidade/correlacao.md)
+
+### Grafana com dados fictícios e modelos simulados
+
+Os recortes mostram o custo estimado e os bloqueios de orçamento, as decisões do usuário antes da chamada MCP e os resultados das buscas e da síntese. A evidência foi obtida no Grafana local sobre snapshots das fixtures, com custo faturado zero.
+
+![Grafana com inferência e orçamento simulados](https://raw.githubusercontent.com/Lildtz/duplicata-escritural-financiamento/fb6d5667f927814267df19685fd3a57ef4a1169d/docs/evidencias/observabilidade/ia-inferencia.png)
+
+[Decisões e chamadas MCP](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/evidencias/observabilidade/ia-financeiro.png) · [Recuperação e síntese](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/evidencias/observabilidade/ia-rag.png) · [Uso desconhecido](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/evidencias/observabilidade/ia-rag-uso.png) · [Validação e reprodução](https://github.com/Lildtz/duplicata-escritural-financiamento/blob/main/docs/evidencias/observabilidade/README.md)
+
 ## Arquitetura atual e alvo
 
 As visões separam os executáveis e a persistência em uso das evoluções planejadas ou condicionadas.
@@ -74,8 +107,8 @@ flowchart TB
     cli -->|"inferência financeira local"| ollama["Ollama local"]
     cli -->|"inferência financeira HTTPS opcional"| openai["OpenAI"]
     cli -->|"MCP stdio · modo regulatório com ambiente mínimo"| regulacao["Consulta regulatória · Java 21<br/>CLI ou subprocesso sob demanda"]
-    regulacao -->|"busca lexical e evidências"| catalogo["Catálogo local de fichas"]
-    regulacao -->|"recuperação semântica optativa"| indice["Índice vetorial local reconstruível"]
+    regulacao -->|"busca lexical e evidências"| catalogo["Catálogo local de evidências regulatórias"]
+    regulacao -->|"busca semântica optativa"| indice["Índice vetorial local reconstruível"]
     regulacao -->|"HTTP local · embeddings e síntese optativos"| ollama
     dup -->|"HTTP REST legado local<br/>GatewayRegistradoraHttp"| sig
     dup -->|"HTTP RDE local<br/>GatewayRdeHttp"| sig
@@ -120,7 +153,7 @@ flowchart TB
         regulacao["E · Consulta regulatória · subprocesso sob demanda"]
         agente -->|"MCP stdio · modo regulatório com ambiente mínimo"| regulacao
         regulacao -->|"RAG optativo · embeddings e síntese"| ollama
-        regulacao -->|"recuperação semântica optativa"| indice["E · Índice vetorial local"]
+        regulacao -->|"busca semântica optativa"| indice["E · Índice vetorial local"]
     end
     agente -->|"MCP HTTPS · simulação após validação e confirmação"| ba
     fontes["Documentação pública oficial"] -->|"curadoria fora da consulta"| catalogo["E · Catálogo local"]
@@ -146,16 +179,16 @@ flowchart TD
     cli["CLI regulatória"] --> lexical["Busca lexical e verificação da cobertura temporal"]
     agente["Agente · invocação --regulacao"] -->|"MCP stdio · subprocesso com ambiente mínimo"| lexical
     catalogo["Catálogo local revisado"] --> lexical
-    lexical -->|"fichas com cobertura aplicável"| fichas["Fichas rastreáveis"]
-    lexical -->|"sem correspondência lexical e com índice configurado"| semantica["Recuperação semântica · data e limiar"]
+    lexical -->|"evidências com cobertura aplicável"| fichas["Evidências regulatórias rastreáveis"]
+    lexical -->|"sem correspondência lexical e com índice configurado"| semantica["Busca semântica · data e limiar"]
     indice["Índice local vinculado ao catálogo e ao modelo"] --> semantica
     semantica -->|"embedding da pergunta"| ollama["Ollama local"]
-    semantica -->|"fichas com similaridade igual ou superior ao limiar"| fichas
+    semantica -->|"evidências com similaridade igual ou superior ao limiar"| fichas
     lexical -->|"sem cobertura ou sem evidência no caminho lexical"| abstencao["Abstenção estruturada"]
     semantica -->|"evidência insuficiente ou recuperação indisponível"| abstencao
     fichas -->|"síntese solicitada"| sintese["Síntese contextualizada e validação de IDs"]
-    sintese -->|"pergunta e até três fichas"| ollama
-    fichas --> resultado["Resultado estruturado<br/>estado, revisão, fichas e síntese"]
+    sintese -->|"pergunta e até três evidências"| ollama
+    fichas --> resultado["Resultado estruturado<br/>estado, revisão, evidências e síntese"]
     sintese -->|"afirmações referenciadas ou estado de abstenção ou falha"| resultado
     abstencao -->|"estado e revisão do catálogo"| resultado
 ```
